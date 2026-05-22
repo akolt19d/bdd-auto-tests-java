@@ -1,6 +1,10 @@
-Feature: Website Navigation
+Feature: User login
 
-  Scenario: Open a website
-    Given I navigate to "https://example.com"
+  Scenario: Successful user login
+    Given I navigate to "https://demo.guru99.com/V4/"
     When the page loads
-    Then the page title should contain "Example Domain"
+    And I input the login "mngr661881"
+    And I input the password "nuzyqem"
+    And I click the login button
+    Then the page should be redirected
+    And I should see the welcome message
