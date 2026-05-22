@@ -21,6 +21,14 @@ dependencies {
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
+    // Cucumber
+    testImplementation(libs.cucumber.java)
+    testImplementation(libs.cucumber.junit.platform.engine)
+    testImplementation(libs.junit.platform.suite)
+
+    // Selenium WebDriver
+    testImplementation(libs.selenium.java)
+
     // This dependency is used by the application.
     implementation(libs.guava)
 }
