@@ -50,18 +50,20 @@ public class WebsiteSteps {
         assertTrue(title != null && !title.isEmpty());
     }
 
+    private void inputTextIntoNamedInput(String name, String text) {
+        WebElement input = driver.findElement(By.name(name));
+        input.clear();
+        input.sendKeys(text);
+    }
+
     @And("I input the login {string}")
     public void iInputTheLogin(String login) {
-        WebElement input = driver.findElement(By.name("uid"));
-        input.clear();
-        input.sendKeys(login);
+        inputTextIntoNamedInput("uid", login);
     }
 
     @And("I input the password {string}")
     public void iInputThePassword(String password) {
-        WebElement input = driver.findElement(By.name("password"));
-        input.clear();
-        input.sendKeys(password);
+        inputTextIntoNamedInput("password", password);
     }
 
     @And("I click the login button")
