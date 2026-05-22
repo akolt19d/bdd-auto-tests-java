@@ -7,13 +7,17 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.time.Duration;
 
 public class WebsiteSteps {
 
@@ -60,28 +64,30 @@ public class WebsiteSteps {
         input.sendKeys(password);
     }
 
-    private void Wait(long millis) {
-        try {
-            Thread.sleep(millis);
-        } catch (InterruptedException e) {
-        }
-    }
-
     @And("I click the login button")
     public void iClickTheLoginBtn() {
         driver.findElement(By.name("btnLogin")).click();
-        Wait(1000);
     }
 
     @Then("the page should be redirected")
     public void pageShouldBeRedirected() {
-        String currUrl = driver.getCurrentUrl();
-        assertTrue(currUrl.endsWith("manager/Managerhomepage.php"), "The login was not successful.");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        wait.until(ExpectedConditions.urlContains("manager/Managerhomepage.php"));
     }
 
     @And("I should see the welcome message")
     public void iShouldSeeWelcomeMsg() {
         String msg = driver.findElement(By.tagName("marquee")).getText().strip();
         assertTrue(msg.equals("Welcome To Manager's Page of Guru99 Bank"), "The welcome message was not displayed.");
+    }
+
+    @Then("failed login alert should be displayed")
+    public void failedLoginAlertShouldBeDisplayed() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+
+        String alertText = alert.getText();
+
+        assertTrue(alertText.equals("User or Password is not valid"));
     }
 }
